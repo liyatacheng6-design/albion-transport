@@ -86,7 +86,7 @@ dl{display:grid;grid-template-columns:1fr auto;gap:3px 14px;margin:0}dt{color:va
   <label>本金（銀幣）<input type="number" name="budget" min="0" step="100000" value="5000000"></label>
   <label>可載重量（kg）<input type="number" name="load" min="0" step="1" value="2249"></label>
   <label>最多吃下日成交量<select name="share"><option value="0.1">10%</option><option value="0.2" selected>20%</option><option value="0.5">50%</option><option value="1">100%</option></select></label>
-  <label>報價最舊<select name="age"><option value="3">3 小時</option><option value="6">6 小時</option><option value="12">12 小時</option><option value="24" selected>24 小時</option><option value="72">3 天</option></select></label>
+  <label>報價最舊<select name="maxage"><option value="3">3 小時</option><option value="6" selected>6 小時</option><option value="12">12 小時</option><option value="24">24 小時</option><option value="72">3 天</option></select></label>
   <label class="chk"><input type="checkbox" name="inst">只看現有買單有賺</label>
   <label class="chk"><input type="checkbox" name="premium" checked>有高級會員（Premium）</label>
   <label class="chk"><input type="checkbox" name="safe" checked>隱藏可疑報價</label>
@@ -3027,7 +3027,7 @@ function calc(it,rt,o){
   return{it,k:rt,iP,iAt:p[k].bd,inst,buy,sell,bAt,sAt,bFee,tax,sFee,cost,profit,roi:profit/cost,vol:hD?hD.vol:0,qty,lim:caps[0][0],trip:qty*profit,flags,hT,hD,key:it.id+rt}
 }
 function opts(){const f=form.elements;return{buy:f.buy.value,sell:f.inst.checked?'now':f.sell.value,tax:f.premium.checked?.04:.08,
-  budget:Math.max(0,+f.budget.value||0),cap:Math.max(0,+f.load.value||0),share:+f.share.value,oldest:Date.now()-f.age.value*36e5}}
+  budget:Math.max(0,+f.budget.value||0),cap:Math.max(0,+f.load.value||0),share:+f.share.value,oldest:Date.now()-f.maxage.value*36e5}}
 const ago=t=>{const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<60?m+' 分鐘前':m<2880?Math.round(m/60)+' 小時前':Math.round(m/1440)+' 天前'};
 const label=it=>it.tier+(it.ench?'.'+it.ench:'')+' 階';
 const COLS=[['name','物品'],['k','路線'],['buy','買價'],['sell','賣價'],['profit','每件淨利'],['inst','賣給現有買單'],['roi','報酬率'],['vol','日均成交'],['qty','可載數量'],['trip','整趟淨利']];
