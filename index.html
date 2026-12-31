@@ -33,7 +33,8 @@ progress.idle{visibility:hidden}
 .settings input[type=number]{width:128px}.settings input[type=search]{width:190px}
 .settings .chk{display:flex;align-items:center;gap:7px;min-height:36px;font-size:15px;color:var(--ink)}
 .chk input{min-height:0;width:17px;height:17px;accent-color:var(--thet)}
-.wrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.hbar{overflow-x:auto;border:solid transparent;border-width:0 1px;overflow-y:hidden;position:sticky;top:0;z-index:2;background:var(--bg)}.hbar div{height:1px}.hbar[hidden]{display:none}
+.wrap{overflow-x:auto;scrollbar-width:none;background:var(--panel);border:1px solid var(--line);border-radius:8px}
 table{border-collapse:collapse;width:100%;min-width:1150px}
 th,td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
 th{font-size:13px;color:var(--dim);font-weight:600}
@@ -85,7 +86,8 @@ dl{display:grid;grid-template-columns:1fr auto;gap:3px 14px;margin:0}dt{color:va
   <label class="chk"><input type="checkbox" name="premium" checked>有高級會員（Premium）</label>
   <label class="chk"><input type="checkbox" name="safe" checked>隱藏可疑報價</label>
 </form>
-<div class="wrap"><table><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table></div>
+<div class="hbar" id="hbar" aria-hidden="true" tabindex="-1"><div></div></div>
+<div class="wrap" id="wrap"><table><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table></div>
 <button id="more" hidden>顯示更多</button>
 <section class="notes">
   <h2>計算方式</h2>
@@ -3055,6 +3057,12 @@ function detail(r,o){const c=CITY[r.k].name,dl=a=>'<dl>'+a.map(([t,v,s])=>`<dt c
 <div><h3>近 7 日行情</h3>${dl([['紫城均價',r.hT?n0(r.hT.avg):'無紀錄'],['紫城日均成交',r.hT?n0(r.hT.vol):'無紀錄'],[c+'均價',r.hD?n0(r.hD.avg):'無紀錄'],[c+'日均成交',r.hD?n0(r.hD.vol):'無紀錄']])}</div></div></td></tr>`}
 
 form.addEventListener('input',()=>{limit=100;save();render()});
+// 橫向捲軸放在清單上方，和表格同步捲動
+const hbar=$('#hbar'),wrap=$('#wrap');
+hbar.onscroll=()=>{if(wrap.scrollLeft!==hbar.scrollLeft)wrap.scrollLeft=hbar.scrollLeft};
+wrap.onscroll=()=>{if(hbar.scrollLeft!==wrap.scrollLeft)hbar.scrollLeft=wrap.scrollLeft};
+const fit=()=>{hbar.hidden=wrap.scrollWidth<=wrap.clientWidth;hbar.firstElementChild.style.width=wrap.scrollWidth+'px';hbar.scrollLeft=wrap.scrollLeft};
+const ro=new ResizeObserver(fit);ro.observe(wrap);ro.observe(wrap.firstElementChild);
 $('#refresh').onclick=update;
 $('#more').onclick=()=>{limit+=200;render()};
 $('#head').onclick=e=>{const b=e.target.closest('[data-sort]');if(!b)return;const k=b.dataset.sort;
