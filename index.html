@@ -87,7 +87,7 @@ dl{display:grid;grid-template-columns:1fr auto;gap:3px 14px;margin:0}dt{color:va
   <label>可載重量（kg）<input type="number" name="load" min="0" step="1" value="2249"></label>
   <label>最多吃下日成交量<select name="share"><option value="0.1">10%</option><option value="0.2" selected>20%</option><option value="0.5">50%</option><option value="1">100%</option></select></label>
   <label>報價最舊<select name="maxage"><option value="3">3 小時</option><option value="6" selected>6 小時</option><option value="12">12 小時</option><option value="24">24 小時</option><option value="72">3 天</option></select></label>
-  <label class="chk"><input type="checkbox" name="inst">只看現有買單有賺</label>
+  <label class="chk"><input type="checkbox" name="bids" checked>只看現有買單有賺</label>
   <label class="chk"><input type="checkbox" name="premium" checked>有高級會員（Premium）</label>
   <label class="chk"><input type="checkbox" name="safe" checked>隱藏可疑報價</label>
 </form>
@@ -3026,7 +3026,7 @@ function calc(it,rt,o){
   const qty=Math.max(0,Math.floor(caps[0][1]+1e-9));
   return{it,k:rt,iP,iAt:p[k].bd,inst,buy,sell,bAt,sAt,bFee,tax,sFee,cost,profit,roi:profit/cost,vol:hD?hD.vol:0,qty,lim:caps[0][0],trip:qty*profit,flags,hT,hD,key:it.id+rt}
 }
-function opts(){const f=form.elements;return{buy:f.buy.value,sell:f.inst.checked?'now':f.sell.value,tax:f.premium.checked?.04:.08,
+function opts(){const f=form.elements;return{buy:f.buy.value,sell:f.bids.checked?'now':f.sell.value,tax:f.premium.checked?.04:.08,
   budget:Math.max(0,+f.budget.value||0),cap:Math.max(0,+f.load.value||0),share:+f.share.value,oldest:Date.now()-f.maxage.value*36e5}}
 const ago=t=>{const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<60?m+' 分鐘前':m<2880?Math.round(m/60)+' 小時前':Math.round(m/1440)+' 天前'};
 const label=it=>it.tier+(it.ench?'.'+it.ench:'')+' 階';
@@ -3045,7 +3045,7 @@ function drawMore(n){$('#more').hidden=n<=limit;$('#more').textContent=`顯示�
 // 來回：紫城出發載去程貨，到目的地賣掉後買回程貨，再回紫城賣
 function renderRound(){
   const f=form.elements,o=opts(),q=f.q.value.trim().toLowerCase(),legs={TF:[],TM:[],FT:[],MT:[]};let hidden=0;
-  f.sell.disabled=f.inst.checked;
+  f.sell.disabled=f.bids.checked;
   wrap.classList.add('round');drawHead(RCOLS,'total');
   const filtered=f.cat.value!==''||f.tier.value||q;
   for(const it of ITEMS){
@@ -3089,7 +3089,7 @@ function pack(goods,o){
   best.items.sort((a,b)=>b.trip-a.trip);return best}
 function renderMix(){
   const f=form.elements,o=opts(),q=f.q.value.trim().toLowerCase(),legs={TF:[],TM:[],FT:[],MT:[]};let hidden=0;
-  f.sell.disabled=f.inst.checked;wrap.classList.remove('round');
+  f.sell.disabled=f.bids.checked;wrap.classList.remove('round');
   $('#head').innerHTML=['貨物','數量','買價','賣價','每件淨利','重量','投入銀幣','淨利'].map(t=>`<th scope="col">${t}</th>`).join('');
   for(const it of ITEMS){
     if(f.cat.value!==''&&it.cat!==+f.cat.value||f.tier.value&&it.tier!==+f.tier.value)continue;
@@ -3113,7 +3113,7 @@ function render(){
   if(form.elements.mode.value[0]==='X')return renderMix();
   if(isRound())return renderRound();
   wrap.classList.remove('round');drawHead(COLS,'trip');
-  const f=form.elements,o=opts();f.sell.disabled=f.inst.checked;const q=f.q.value.trim().toLowerCase(),all=[];
+  const f=form.elements,o=opts();f.sell.disabled=f.bids.checked;const q=f.q.value.trim().toLowerCase(),all=[];
   let hidden=0;
   for(const it of ITEMS){
     if(f.cat.value!==''&&it.cat!==+f.cat.value)continue;
@@ -3121,7 +3121,7 @@ function render(){
     if(q&&!(it.zh+' '+it.en+' '+it.id).toLowerCase().includes(q))continue;
     for(const k of ROUTES){const r=calc(it,k,o);if(!r)continue;
       if(f.safe.checked&&r.flags.length){if(r.profit>0)hidden++;continue}
-      if(r.profit>0||(q&&!f.inst.checked))all.push(r)}
+      if(r.profit>0||(q&&!f.bids.checked))all.push(r)}
   }
   $('#best').innerHTML=ROUTES.map(k=>{const A=CITY[k[0]],B=CITY[k[1]];
     const rs=all.filter(r=>r.k===k&&r.profit>0),b=rs.reduce((a,r)=>!a||r.trip>a.trip?r:a,null);
