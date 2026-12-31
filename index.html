@@ -6,9 +6,9 @@
 <title>紫城運輸利潤｜Albion 亞服</title>
 <style>
 :root{color-scheme:light;--bg:#f3f2f5;--panel:#fff;--ink:#201c29;--dim:#665f73;--line:#dcd8e2;--hover:#f0edf5;
---thet:#6f3fa8;--fort:#59636e;--fortbg:#e6eaee;--mart:#1f5fae;--martbg:#dfeafa;--gain:#17734a;--loss:#b3372f;--warn:#8a5a00}
+--thet:#6f3fa8;--thetbg:#ece2f7;--fort:#59636e;--fortbg:#e6eaee;--mart:#1f5fae;--martbg:#dfeafa;--gain:#17734a;--loss:#b3372f;--warn:#8a5a00}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#16141b;--panel:#1f1c26;--ink:#ece9f2;--dim:#a29bb0;--line:#35303f;--hover:#292532;
---thet:#b48ae6;--fort:#e4e9ee;--fortbg:#3b414a;--mart:#8dbbf5;--martbg:#1f3654;--gain:#62cf98;--loss:#f08a80;--warn:#e6b450}}
+--thet:#b48ae6;--thetbg:#38294f;--fort:#e4e9ee;--fortbg:#3b414a;--mart:#8dbbf5;--martbg:#1f3654;--gain:#62cf98;--loss:#f08a80;--warn:#e6b450}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI","Microsoft JhengHei UI","PingFang TC",sans-serif}
 main{max-width:1320px;margin:auto;padding:24px 20px 60px}
@@ -35,7 +35,7 @@ progress.idle{visibility:hidden}
 .chk input{min-height:0;width:17px;height:17px;accent-color:var(--thet)}
 .hbar{overflow-x:auto;border:solid transparent;border-width:0 1px;overflow-y:hidden;position:sticky;top:0;z-index:2;background:var(--bg)}.hbar div{height:1px}.hbar[hidden]{display:none}
 .wrap{overflow-x:auto;scrollbar-width:none;background:var(--panel);border:1px solid var(--line);border-radius:8px}
-table{border-collapse:collapse;width:100%;min-width:1150px}
+table{border-collapse:collapse;width:100%;min-width:1200px}
 th,td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
 th{font-size:13px;color:var(--dim);font-weight:600}
 th button{border:0;padding:0;min-height:28px;background:none;font-weight:600}
@@ -47,7 +47,7 @@ td small{display:block;color:var(--dim);font-size:12px}
 .item:hover{background:none}
 .item img{width:40px;height:40px;flex:none}
 .city{display:inline-block;padding:1px 9px;border-radius:4px;font-size:14px}
-.fort{background:var(--fortbg);color:var(--fort)}.mart{background:var(--martbg);color:var(--mart)}
+.thet{background:var(--thetbg);color:var(--thet)}.fort{background:var(--fortbg);color:var(--fort)}.mart{background:var(--martbg);color:var(--mart)}
 .gain{color:var(--gain);font-weight:600}.loss{color:var(--loss);font-weight:600}.warn{color:var(--warn)!important}
 .detail td{white-space:normal;text-align:left;background:var(--bg);padding:16px}
 .calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px 36px;max-width:1080px}
@@ -72,12 +72,12 @@ dl{display:grid;grid-template-columns:1fr auto;gap:3px 14px;margin:0}dt{color:va
 <progress id="bar" max="1" value="0" aria-label="市價載入進度"></progress>
 <section class="best" id="best" aria-label="各路線目前最佳貨物"></section>
 <form class="settings" id="form" onsubmit="return false">
-  <label>目的地<select name="dest"><option value="">白城與藍城</option><option value="F">只看白城</option><option value="M">只看藍城</option></select></label>
+  <label>路線<select name="route"><option value="">全部路線</option><option value="T">紫城出發</option><option value="T2">運到紫城</option><option value="TF">紫城 → 白城</option><option value="TM">紫城 → 藍城</option><option value="FT">白城 → 紫城</option><option value="MT">藍城 → 紫城</option></select></label>
   <label>物品類別<select name="cat"></select></label>
   <label>階級<select name="tier"><option value="">全部</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
   <label>搜尋物品<input type="search" name="q" placeholder="中文或英文名稱"></label>
-  <label>紫城買法<select name="buy"><option value="now">直接買現貨</option><option value="order">掛買單等收貨</option></select></label>
-  <label>目的地賣法<select name="sell"><option value="order">掛賣單</option><option value="now">直接賣給買單</option></select></label>
+  <label>買法<select name="buy"><option value="now">直接買現貨</option><option value="order">掛買單等收貨</option></select></label>
+  <label>賣法<select name="sell"><option value="order">掛賣單</option><option value="now">直接賣給買單</option></select></label>
   <label>本金（銀幣）<input type="number" name="budget" min="0" step="100000" value="5000000"></label>
   <label>可載重量（kg）<input type="number" name="cap" min="0" step="50" value="1500"></label>
   <label>最多吃下日成交量<select name="share"><option value="0.1">10%</option><option value="0.2" selected>20%</option><option value="0.5">50%</option><option value="1">100%</option></select></label>
@@ -96,7 +96,7 @@ dl{display:grid;grid-template-columns:1fr auto;gap:3px 14px;margin:0}dt{color:va
     <li>掛買單以最高買價加 1 計算，掛賣單以最低賣價減 1 計算。</li>
     <li>「賣給現有買單」是到貨後直接賣給當地最高買單的每件淨利，只扣成交稅。勾選「只看現有買單有賺」時，整張表都改用買單價計算。</li>
     <li>可載數量取本金、載重、日成交量上限三者中最小的。資料來源不提供每筆掛單的數量，現貨可能不夠買滿。</li>
-    <li>可疑報價：賣價超過當地 7 日均價 1.5 倍、買價低於紫城均價一半，或缺少近 7 日成交紀錄。</li>
+    <li>可疑報價：賣價超過當地 7 日均價 1.5 倍、買價低於買入城市 7 日均價一半，或缺少近 7 日成交紀錄。</li>
     <li>裝備只比對「普通」品質。</li>
     <li>市價來自 Albion Online Data Project 亞服資料，由玩家開著客戶端回傳。沒人逛過的市場不會有新價格，出發前請在遊戲內確認。</li>
   </ul>
@@ -2924,7 +2924,9 @@ const BASE=[
 ["T8_2H_SHAPESHIFTER_CRYSTAL","禪師級凝視法杖","Elder\u0027s Stillgaze Staff",34.2,2,8,0,4]
 ];
 const API='https://east.albion-online-data.com/api/v2/stats/';
-const CITY={F:{api:'Fort Sterling',name:'白城',cls:'fort'},M:{api:'Martlock',name:'藍城',cls:'mart'}};
+const CITY={T:{api:'Thetford',name:'紫城',cls:'thet'},F:{api:'Fort Sterling',name:'白城',cls:'fort'},M:{api:'Martlock',name:'藍城',cls:'mart'}};
+// 路線：出發城市 + 目的城市
+const ROUTES=['TF','TM','FT','MT'];
 const KEY={'Thetford':'T','Fort Sterling':'F','Martlock':'M'};
 const LOC='locations=Thetford,Fort%20Sterling,Martlock&qualities=1';
 const $=s=>document.querySelector(s), form=$('#form');
@@ -2997,29 +2999,29 @@ async function update(){
   render();
 }
 
-function calc(it,k,o){
-  const p=prices.get(it.id);if(!p||!p.T||!p[k])return;
+function calc(it,rt,o){
+  const a=rt[0],k=rt[1],p=prices.get(it.id);if(!p||!p[a]||!p[k])return;
   const bo=o.buy==='order',so=o.sell==='order';
-  const bRaw=bo?p.T.b:p.T.s,bAt=bo?p.T.bd:p.T.sd,sRaw=so?p[k].s:p[k].b,sAt=so?p[k].sd:p[k].bd;
+  const bRaw=bo?p[a].b:p[a].s,bAt=bo?p[a].bd:p[a].sd,sRaw=so?p[k].s:p[k].b,sAt=so?p[k].sd:p[k].bd;
   if(!bRaw||!sRaw||Math.min(bAt,sAt)<o.oldest)return;
   const buy=bo?bRaw+1:bRaw,sell=so?Math.max(1,sRaw-1):sRaw;
   const bFee=bo?buy*.025:0,tax=sell*o.tax,sFee=so?sell*.025:0;
   const cost=buy+bFee,profit=sell-tax-sFee-cost;
   // 直接賣給目的地現有最高買單：只扣成交稅，不收掛單手續費
   const iP=p[k].b&&p[k].bd>=o.oldest?p[k].b:0,inst=iP?iP*(1-o.tax)-cost:null;
-  const h=hist.get(it.id)||{},hT=h.T,hD=h[k],flags=[];
+  const h=hist.get(it.id)||{},hT=h[a],hD=h[k],flags=[];
   if(!hT||!hD)flags.push('缺成交紀錄');
   if(hD&&sell>hD.avg*1.5)flags.push('賣價偏高');
   if(hT&&buy<hT.avg*.5)flags.push('買價偏低');
   const caps=[['本金',o.budget/cost],['載重',o.cap/it.w],['日成交量',hD?hD.vol*o.share:0]].sort((a,b)=>a[1]-b[1]);
   const qty=Math.max(0,Math.floor(caps[0][1]+1e-9));
-  return{it,k,iP,iAt:p[k].bd,inst,buy,sell,bAt,sAt,bFee,tax,sFee,cost,profit,roi:profit/cost,vol:hD?hD.vol:0,qty,lim:caps[0][0],trip:qty*profit,flags,hT,hD,key:it.id+k}
+  return{it,k:rt,iP,iAt:p[k].bd,inst,buy,sell,bAt,sAt,bFee,tax,sFee,cost,profit,roi:profit/cost,vol:hD?hD.vol:0,qty,lim:caps[0][0],trip:qty*profit,flags,hT,hD,key:it.id+rt}
 }
 function opts(){const f=form.elements;return{buy:f.buy.value,sell:f.inst.checked?'now':f.sell.value,tax:f.premium.checked?.04:.08,
   budget:Math.max(0,+f.budget.value||0),cap:Math.max(0,+f.cap.value||0),share:+f.share.value,oldest:Date.now()-f.age.value*36e5}}
 const ago=t=>{const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<60?m+' 分鐘前':m<2880?Math.round(m/60)+' 小時前':Math.round(m/1440)+' 天前'};
 const label=it=>it.tier+(it.ench?'.'+it.ench:'')+' 階';
-const COLS=[['name','物品'],['k','目的地'],['buy','紫城買價'],['sell','目的地賣價'],['profit','每件淨利'],['inst','賣給現有買單'],['roi','報酬率'],['vol','日均成交'],['qty','可載數量'],['trip','整趟淨利']];
+const COLS=[['name','物品'],['k','路線'],['buy','買價'],['sell','賣價'],['profit','每件淨利'],['inst','賣給現有買單'],['roi','報酬率'],['vol','日均成交'],['qty','可載數量'],['trip','整趟淨利']];
 
 function render(){
   $('#head').innerHTML=COLS.map(([k,t])=>`<th scope="col"${k===sort?` aria-sort="${desc?'descending':'ascending'}"`:''}><button data-sort="${k}">${t}${k===sort?(desc?' ↓':' ↑'):''}</button></th>`).join('');
@@ -3029,32 +3031,32 @@ function render(){
     if(f.cat.value!==''&&it.cat!==+f.cat.value)continue;
     if(f.tier.value&&it.tier!==+f.tier.value)continue;
     if(q&&!(it.zh+' '+it.en+' '+it.id).toLowerCase().includes(q))continue;
-    for(const k of ['F','M']){const r=calc(it,k,o);if(!r)continue;
+    for(const k of ROUTES){const r=calc(it,k,o);if(!r)continue;
       if(f.safe.checked&&r.flags.length){if(r.profit>0)hidden++;continue}
       if(r.profit>0||(q&&!f.inst.checked))all.push(r)}
   }
-  $('#best').innerHTML=['F','M'].map(k=>{
+  $('#best').innerHTML=ROUTES.map(k=>{const A=CITY[k[0]],B=CITY[k[1]];
     const rs=all.filter(r=>r.k===k&&r.profit>0),b=rs.reduce((a,r)=>!a||r.trip>a.trip?r:a,null);
-    return`<div class="route"><h2>紫城 → ${CITY[k].name} ${CITY[k].api}<span>${rs.length} 種有賺</span></h2>${b&&b.trip>0?
+    return`<div class="route"><h2>${A.name} → ${B.name} ${B.api}<span>${rs.length} 種有賺</span></h2>${b&&b.trip>0?
       `<strong>${sign(b.trip)}</strong><p>${esc(b.it.zh)}（${label(b.it)}）× ${n0(b.qty)}，每件賺 ${n0(b.profit)}</p>`:
       `<p>${lastRun?'目前條件下沒有可賺的貨物':'載入市價中'}</p>`}</div>`}).join('');
-  const rows=all.filter(r=>!f.dest.value||r.k===f.dest.value);
+  const rows=all.filter(r=>{const v=f.route.value;return!v||(v==='T'?r.k[0]==='T':v==='T2'?r.k[1]==='T':r.k===v)});
   const val=r=>sort==='name'?r.it.zh:r[sort]??-1e15;
   rows.sort((a,b)=>{const x=val(a),y=val(b),c=typeof x==='string'?x.localeCompare(y,'zh-TW'):x-y;return(desc?-c:c)||b.profit-a.profit});
   $('#body').innerHTML=rows.slice(0,limit).map(r=>{
-    const c=CITY[r.k],on=open===r.key;
+    const A=CITY[r.k[0]],c=CITY[r.k[1]],on=open===r.key;
     return`<tr class="r" data-key="${r.key}"><td><button class="item" aria-expanded="${on}"><img loading="lazy" alt="" src="https://render.albiononline.com/v1/item/${encodeURIComponent(r.it.id)}.png?size=60"><span>${esc(r.it.zh)}<small>${label(r.it)}，${r.it.w} kg${r.flags.length?`，<b class="warn">${r.flags.join('、')}</b>`:''}</small></span></button></td>
-<td><span class="city ${c.cls}">${c.name}</span></td><td>${n0(r.buy)}<small>${ago(r.bAt)}</small></td><td>${n0(r.sell)}<small>${ago(r.sAt)}</small></td>
+<td><span class="city ${A.cls}">${A.name}</span> → <span class="city ${c.cls}">${c.name}</span></td><td>${n0(r.buy)}<small>${ago(r.bAt)}</small></td><td>${n0(r.sell)}<small>${ago(r.sAt)}</small></td>
 <td class="${r.profit>0?'gain':'loss'}">${sign(r.profit)}</td><td>${r.iP?`<span class="${r.inst>0?'gain':'loss'}">${sign(r.inst)}</span><small>買單 ${n0(r.iP)}，${ago(r.iAt)}</small>`:'無買單資料'}</td><td>${(r.roi*100).toFixed(1)}%</td><td>${r.hD?n0(r.vol):'無紀錄'}</td><td>${n0(r.qty)}<small>受限於${r.lim}</small></td><td class="${r.trip>=0?'gain':'loss'}">${sign(r.trip)}</td></tr>`+(on?detail(r,o):'')}).join('')||
     `<tr><td colspan="10"><div class="msg">${!lastRun?'正在向亞服資料庫讀取市價，第一次約需一分鐘。':'沒有符合條件的貨物。可以放寬「報價最舊」，或換一種買賣方式。'}${lastRun&&hidden?`<br>另有 ${hidden} 筆可疑報價被隱藏。`:''}</div></td></tr>`;
   $('#more').hidden=rows.length<=limit;$('#more').textContent=`顯示更多（還有 ${rows.length-limit} 筆）`;
 }
-function detail(r,o){const c=CITY[r.k].name,dl=a=>'<dl>'+a.map(([t,v,s])=>`<dt class="${s?'sum':''}">${t}</dt><dd class="${s?'sum':''}">${v}</dd>`).join('')+'</dl>';
+function detail(r,o){const a=CITY[r.k[0]].name,c=CITY[r.k[1]].name,dl=a=>'<dl>'+a.map(([t,v,s])=>`<dt class="${s?'sum':''}">${t}</dt><dd class="${s?'sum':''}">${v}</dd>`).join('')+'</dl>';
   const m=x=>x.toLocaleString('zh-TW',{maximumFractionDigits:1});
   return`<tr class="detail"><td colspan="10"><div class="calc"><div><h3>每件怎麼賺</h3>${dl([
-    [c+'賣價',m(r.sell)],[`成交稅 ${o.tax*100}%`,'−'+m(r.tax)],['掛賣單手續費','−'+m(r.sFee)],['紫城買價','−'+m(r.buy)],['掛買單手續費','−'+m(r.bFee)],['每件淨利',m(r.profit),1]])}</div>
+    [c+'賣價',m(r.sell)],[`成交稅 ${o.tax*100}%`,'−'+m(r.tax)],['掛賣單手續費','−'+m(r.sFee)],[a+'買價','−'+m(r.buy)],['掛買單手續費','−'+m(r.bFee)],['每件淨利',m(r.profit),1]])}</div>
 <div><h3>這一趟</h3>${dl([['數量',n0(r.qty)],['投入銀幣',n0(r.qty*r.cost)],['總重量',m(r.qty*r.it.w)+' kg'],['每公斤淨利',m(r.profit/r.it.w)],['整趟淨利',n0(r.trip),1]])}</div>
-<div><h3>近 7 日行情</h3>${dl([['紫城均價',r.hT?n0(r.hT.avg):'無紀錄'],['紫城日均成交',r.hT?n0(r.hT.vol):'無紀錄'],[c+'均價',r.hD?n0(r.hD.avg):'無紀錄'],[c+'日均成交',r.hD?n0(r.hD.vol):'無紀錄']])}</div></div></td></tr>`}
+<div><h3>近 7 日行情</h3>${dl([[a+'均價',r.hT?n0(r.hT.avg):'無紀錄'],[a+'日均成交',r.hT?n0(r.hT.vol):'無紀錄'],[c+'均價',r.hD?n0(r.hD.avg):'無紀錄'],[c+'日均成交',r.hD?n0(r.hD.vol):'無紀錄']])}</div></div></td></tr>`}
 
 form.addEventListener('input',()=>{limit=100;save();render()});
 // 橫向捲軸放在清單上方，和表格同步捲動
